@@ -36,7 +36,7 @@ const Dashboard = () => {
         setStats({
           categories: categories.length,
           resources: resources.length,
-          projects: projects.length,
+          projects: projects.filter(p => p.status === 'Ongoing' || p.status === 'Active').length,
           reports: reports.length
         });
 

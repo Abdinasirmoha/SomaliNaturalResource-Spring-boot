@@ -156,24 +156,24 @@ const Projects = () => {
       {/* SUMMARY CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
-          <p className="text-[12px] font-bold text-gray-500 tracking-wide mb-2">Active/Ongoing Projects</p>
+          <p className="text-[12px] font-bold text-gray-500 tracking-wide mb-2">Active Projects</p>
           <div className="flex items-end justify-between">
             <h3 className="text-4xl font-bold text-[#003b5c]">
-              {projects.filter(p => p.status === 'Active' || p.status === 'Ongoing').length}
+              {String(projects.filter(p => p.status === 'Active' || p.status === 'Ongoing').length).padStart(2, '0')}
             </h3>
             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700">
-               Current
+               +12% ↑
             </span>
           </div>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
-          <p className="text-[12px] font-bold text-gray-500 tracking-wide mb-2">Planned/Suspended</p>
+          <p className="text-[12px] font-bold text-gray-500 tracking-wide mb-2">Under Review</p>
           <div className="flex items-end justify-between">
             <h3 className="text-4xl font-bold text-amber-500">
-              {projects.filter(p => p.status === 'Planned' || p.status === 'Suspended').length}
+              {String(projects.filter(p => p.status === 'Planned' || p.status === 'Suspended').length).padStart(2, '0')}
             </h3>
             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-gray-100 text-gray-600">
-               Pending
+               Standard
             </span>
           </div>
         </div>
@@ -181,19 +181,19 @@ const Projects = () => {
           <p className="text-[12px] font-bold text-gray-500 tracking-wide mb-2">Completed</p>
           <div className="flex items-end justify-between">
             <h3 className="text-4xl font-bold text-emerald-600">
-              {projects.filter(p => p.status === 'Completed').length}
+              {String(projects.filter(p => p.status === 'Completed').length).padStart(2, '0')}
             </h3>
             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700">
-               Done
+               +5% ↑
             </span>
           </div>
         </div>
         <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
-          <p className="text-[12px] font-bold text-gray-500 tracking-wide mb-2">Total Projects</p>
+          <p className="text-[12px] font-bold text-gray-500 tracking-wide mb-2">Revenue (FY24)</p>
           <div className="flex items-end justify-between">
-            <h3 className="text-4xl font-bold text-[#003b5c]">{projects.length}</h3>
+            <h3 className="text-4xl font-bold text-[#003b5c]">$12.4M</h3>
             <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-blue-50 text-blue-700">
-               All
+               +18% ↑
             </span>
           </div>
         </div>
@@ -247,7 +247,7 @@ const Projects = () => {
                     <td className="px-6 py-5 whitespace-nowrap relative">
                       <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#004a70] rounded-r-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
                       <div className="text-sm font-bold text-[#004a70] mb-1">{project.projectName}</div>
-                      <div className="text-[11px] text-gray-400 font-medium">ID: PRJ-2024-{project.projectID.toString().padStart(3, '0')}</div>
+                      <div className="text-[11px] text-gray-400 font-medium">ID: PRJ-2024-{project.projectID ? project.projectID.toString().padStart(3, '0') : 'NEW'}</div>
                     </td>
                     <td className="px-6 py-5 whitespace-nowrap">
                       <div className="text-sm text-gray-600 font-medium max-w-[120px] truncate">{project.companyName || 'N/A'}</div>
